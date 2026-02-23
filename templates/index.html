@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.title }}{% endblock title %}
+
+{% block body %}
+<div class="landing">
+  <header class="landing-header">
+    <h1>{{ config.title }}</h1>
+    <p class="landing-tagline">{{ config.description }}</p>
+    <nav class="landing-nav">
+      <a href="{{ get_url(path='comics') }}">ALL COMICS</a>
+      <a href="{{ get_url(path='about') }}">ABOUT</a>
+      <a href="{{ get_url(path='atom.xml') }}">RSS</a>
+    </nav>
+  </header>
+
+  {% set comics = get_section(path="comics/_index.md") %}
+  {% if comics.pages | length > 0 %}
+    {% set latest = comics.pages | first %}
+    <section class="latest-comic">
+      <p class="latest-label">Latest</p>
+      <h2><a href="{{ latest.permalink }}">{{ latest.title }}</a></h2>
+      <p class="latest-date">{{ latest.date | date(format="%B %d, %Y") }}</p>
+
+      {% if latest.extra.comic_image %}
+        {% set img_path = "comics/" ~ latest.slug ~ "/" ~ latest.extra.comic_image %}
+        {% if latest.extra.comic_image is ending_with(".gif") %}
+          <a href="{{ latest.permalink }}">
+            <img src="{{ get_url(path=img_path) }}"
+                 alt="{{ latest.extra.comic_alt | default(value=latest.title) }}"
+                 class="comic-img">
+          </a>
+        {% else %}
+          {% set resized = resize_image(path=img_path, width=800, op="fit_width", format="webp", quality=95) %}
+          <a href="{{ latest.permalink }}">
+            <img src="{{ resized.url }}"
+                 alt="{{ latest.extra.comic_alt | default(value=latest.title) }}"
+                 width="{{ resized.width }}"
+                 height="{{ resized.height }}"
+                 class="comic-img">
+          </a>
+        {% endif %}
+      {% endif %}
+
+      <div class="landing-read-links">
+        <a href="{{ latest.permalink }}" class="btn">Read Latest</a>
+        {% set oldest = comics.pages | last %}
+        <a href="{{ oldest.permalink }}" class="btn btn-secondary">Start from the Beginning</a>
+      </div>
+    </section>
+  {% else %}
+    <p class="no-comics">No comics yet — check back soon!</p>
+  {% endif %}
+</div>
+{% endblock body %}

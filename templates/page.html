@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block body %}
+<nav class="site-nav">
+  <a href="{{ get_url(path='/') }}" class="site-title">{{ config.title }}</a>
+  <ul>
+    <li><a href="{{ get_url(path='comics') }}">COMICS</a></li>
+    <li><a href="{{ get_url(path='about') }}">ABOUT</a></li>
+    <li><a href="{{ get_url(path='atom.xml') }}">RSS</a></li>
+  </ul>
+</nav>
+
+<main>
+  {% block main %}{% endblock main %}
+</main>
+
+<footer>
+  <p>{{ config.title }}</p>
+</footer>
+{% endblock body %}

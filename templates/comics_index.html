@@ -1,0 +1,41 @@
+{% extends "page.html" %}
+
+{% block title %}Comics — {{ config.title }}{% endblock title %}
+
+{% block main %}
+<div class="comics-archive">
+  <h1>Comics</h1>
+
+  {% if section.pages | length > 0 %}
+    <ol class="comics-list" reversed>
+      {% for page in section.pages | reverse %}
+      <li class="comics-list-item">
+        <a href="{{ page.permalink }}" class="comics-list-link">
+          {% if page.extra.comic_image %}
+            {% set img_path = "comics/" ~ page.slug ~ "/" ~ page.extra.comic_image %}
+            {% if page.extra.comic_image is ending_with(".gif") %}
+              <img src="{{ get_url(path=img_path) }}"
+                   alt="{{ page.extra.comic_alt | default(value=page.title) }}"
+                   class="comics-thumb">
+            {% else %}
+              {% set thumb = resize_image(path=img_path, width=200, op="fit_width", format="webp", quality=85) %}
+              <img src="{{ thumb.url }}"
+                   alt="{{ page.extra.comic_alt | default(value=page.title) }}"
+                   width="{{ thumb.width }}"
+                   height="{{ thumb.height }}"
+                   class="comics-thumb">
+            {% endif %}
+          {% endif %}
+          <div class="comics-list-info">
+            <span class="comics-list-title">{{ page.title }}</span>
+            <span class="comics-list-date">{{ page.date | date(format="%B %d, %Y") }}</span>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p>No comics yet — check back soon!</p>
+  {% endif %}
+</div>
+{% endblock main %}

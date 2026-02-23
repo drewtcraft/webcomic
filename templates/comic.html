@@ -1,0 +1,55 @@
+{% extends "page.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block meta_description %}{{ page.description | default(value=config.description) }}{% endblock meta_description %}
+
+{% block main %}
+<article class="comic-page">
+  <h1 class="comic-title">{{ page.title }}</h1>
+  <p class="comic-date">{{ page.date | date(format="%B %d, %Y") }}</p>
+
+  <div class="comic-image-wrap">
+    {% if page.extra.comic_image %}
+      {% set img_path = "comics/" ~ page.slug ~ "/" ~ page.extra.comic_image %}
+      {% if page.extra.comic_image is ending_with(".gif") %}
+        <img src="{{ get_url(path=img_path) }}"
+             alt="{{ page.extra.comic_alt | default(value=page.title) }}"
+             class="comic-img">
+      {% else %}
+        {% set resized = resize_image(path=img_path, width=800, op="fit_width", format="webp", quality=95) %}
+        <img src="{{ resized.url }}"
+             alt="{{ page.extra.comic_alt | default(value=page.title) }}"
+             width="{{ resized.width }}"
+             height="{{ resized.height }}"
+             class="comic-img">
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <nav class="comic-nav" aria-label="Comic navigation">
+    <div class="comic-nav-prev">
+      {% if page.earlier %}
+        <a href="{{ page.earlier.permalink }}" class="nav-btn">&larr; Previous</a>
+      {% else %}
+        <span class="nav-btn nav-btn--disabled">&larr; Previous</span>
+      {% endif %}
+    </div>
+
+    <a href="{{ get_url(path='comics') }}" class="nav-btn nav-btn--archive">Archive</a>
+
+    <div class="comic-nav-next">
+      {% if page.later %}
+        <a href="{{ page.later.permalink }}" class="nav-btn">Next &rarr;</a>
+      {% else %}
+        <span class="nav-btn nav-btn--disabled">Next &rarr;</span>
+      {% endif %}
+    </div>
+  </nav>
+
+  {% if page.content %}
+  <div class="comic-notes">
+    {{ page.content | safe }}
+  </div>
+  {% endif %}
+</article>
+{% endblock main %}

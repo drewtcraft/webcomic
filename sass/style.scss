@@ -1,0 +1,509 @@
+@import "variables";
+
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Roboto+Serif:ital,opsz,wght@0,8..144,400;0,8..144,600;1,8..144,400&display=swap');
+
+/* ---- Reset ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Base ---- */
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Roboto Serif", serif;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+
+  &:visited {
+    color: var(--accent);
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---- Site Nav ---- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: var(--nav-height);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+
+  .site-title {
+    font-family: "Raleway", sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+
+    a {
+      font-family: "Raleway", sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--accent);
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+/* ---- Main / Footer ---- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1rem;
+  font-family: "Raleway", sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---- Landing Page ---- */
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.landing-header {
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+
+  h1 {
+    font-family: "Raleway", sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .landing-tagline {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.landing-nav {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+
+  a {
+    font-family: "Raleway", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.latest-comic {
+  width: 100%;
+  max-width: var(--comic-max-width);
+  padding: 0 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  .latest-label {
+    font-family: "Raleway", sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  h2 {
+    font-family: "Raleway", sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+
+    a {
+      color: var(--text);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--accent);
+      }
+    }
+  }
+
+  .latest-date {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.comic-img {
+  width: 100%;
+  max-width: var(--comic-max-width);
+  height: auto;
+  margin: 0 auto 1.5rem;
+}
+
+.landing-read-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.no-comics {
+  color: var(--text-muted);
+  margin-top: 3rem;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+  border: 2px solid var(--accent);
+  color: var(--bg);
+  background: var(--accent);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--bg);
+    text-decoration: none;
+  }
+
+  &:visited {
+    color: var(--bg);
+  }
+
+  &.btn-secondary {
+    background: transparent;
+    color: var(--accent);
+
+    &:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    &:visited {
+      color: var(--accent);
+    }
+  }
+}
+
+/* ---- Comic Page ---- */
+.comic-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--comic-max-width);
+  margin: 0 auto;
+
+  .comic-title {
+    font-family: "Raleway", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    text-align: center;
+  }
+
+  .comic-date {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+}
+
+.comic-image-wrap {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+/* ---- Comic Nav ---- */
+.comic-nav {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.comic-nav-prev,
+.comic-nav-next {
+  flex: 1;
+}
+
+.comic-nav-next {
+  text-align: right;
+}
+
+.nav-btn {
+  display: inline-block;
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 0.25rem 0;
+
+  &:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+
+  &:visited {
+    color: var(--accent);
+  }
+
+  &--archive {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    &:visited {
+      color: var(--text-muted);
+    }
+  }
+
+  &--disabled {
+    color: var(--border);
+    cursor: default;
+  }
+}
+
+/* ---- Comic Notes (markdown below comic) ---- */
+.comic-notes {
+  width: 100%;
+  max-width: 680px;
+  padding-top: 0.5rem;
+
+  p {
+    margin-bottom: 1em;
+    line-height: 1.7;
+  }
+
+  h2, h3 {
+    font-family: "Raleway", sans-serif;
+    font-weight: 600;
+    margin: 1.5em 0 0.5em;
+  }
+
+  ul, ol {
+    padding-left: 1.5em;
+    margin-bottom: 1em;
+  }
+
+  blockquote {
+    border-left: 3px solid var(--border);
+    padding-left: 1em;
+    color: var(--text-muted);
+    margin: 1em 0;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 1.5em 0;
+  }
+}
+
+/* ---- Comics Archive ---- */
+.comics-archive {
+  h1 {
+    font-family: "Raleway", sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+  }
+}
+
+.comics-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.comics-list-item {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+
+.comics-list-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  padding: 0.5rem 0;
+
+  &:hover {
+    text-decoration: none;
+
+    .comics-list-title {
+      color: var(--accent);
+    }
+  }
+}
+
+.comics-thumb {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--border);
+}
+
+.comics-list-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.comics-list-title {
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.comics-list-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---- About Page ---- */
+.about-page {
+  max-width: 680px;
+
+  h1 {
+    font-family: "Raleway", sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.about-content {
+  p {
+    margin-bottom: 1em;
+    line-height: 1.7;
+  }
+
+  h2, h3 {
+    font-family: "Raleway", sans-serif;
+    font-weight: 600;
+    margin: 1.5em 0 0.5em;
+  }
+
+  ul, ol {
+    padding-left: 1.5em;
+    margin-bottom: 1em;
+  }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .landing-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .landing-nav {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .site-nav {
+    padding: 0 1rem;
+
+    ul {
+      gap: 1rem;
+    }
+  }
+
+  main {
+    padding: 1.5rem 1rem;
+  }
+
+  .comic-nav {
+    font-size: 0.8rem;
+  }
+
+  .landing-read-links {
+    flex-direction: column;
+    align-items: center;
+  }
+}

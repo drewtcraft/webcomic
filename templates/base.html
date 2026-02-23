@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block meta_description %}{{ config.description }}{% endblock meta_description %}">
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+  {% if config.generate_feeds %}
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml') }}">
+  {% endif %}
+</head>
+<body>
+  {% block body %}{% endblock body %}
+</body>
+</html>
